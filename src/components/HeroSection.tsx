@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
+// Use public path fallback to avoid bundler alias issues in dev
 import kunalProfile from "@/assets/kunal-profile-new.jpg";
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
+  const [imgSrc, setImgSrc] = useState<string>(kunalProfile as unknown as string || "/placeholder.svg");
   useEffect(() => {
     setIsVisible(true);
   }, []);
@@ -52,7 +54,13 @@ export function HeroSection() {
         <div className={`flex justify-center transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <div className="relative">
             <div className="w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-hover">
-              <img src={kunalProfile} alt="Kunal Katira - Backend Developer" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <img
+                src={imgSrc}
+                alt="Kunal Katira - Backend Developer"
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                onError={() => setImgSrc("/placeholder.svg")}
+                loading="eager"
+              />
             </div>
             {/* Decorative ring */}
             <div className="absolute -inset-4 rounded-full border-2 border-border/20"></div>

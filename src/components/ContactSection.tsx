@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { sendContactEmail } from "@/lib/email";
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -13,16 +14,28 @@ export function ContactSection() {
   });
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Simulate form submission
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    
-    setFormData({ name: "", email: "", message: "" });
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await sendContactEmail(formData);
+      toast({
+        title: "Message sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Please try again later or email me directly at katirakunal16@gmail.com';
+      toast({
+        title: "Failed to send",
+        description: message,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -159,9 +172,9 @@ export function ContactSection() {
                 />
               </div>
 
-              <Button type="submit" className="w-full">
+              <Button type="submit" className="w-full" disabled={submitting}>
                 <Send className="h-4 w-4 mr-2" />
-                Send Message
+                {submitting ? 'Sending...' : 'Send Message'}
               </Button>
             </form>
           </div>

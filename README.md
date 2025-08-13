@@ -1,73 +1,87 @@
-# Welcome to your Lovable project
+# Kunal Katira — Developer Portfolio (React + Vite + Tailwind)
 
-## Project info
+Modern, fast, and fully responsive developer portfolio built with React, Vite, Tailwind CSS, and shadcn/ui. Includes a production-ready contact form powered by EmailJS — no backend required.
 
-**URL**: https://lovable.dev/projects/0fe93818-e0c4-4f8d-aa51-b1e4810c8a0e
+### Tech
 
-## How can I edit this code?
+- React 18 + Vite 5 (TypeScript)
+- Tailwind CSS + shadcn/ui components
+- EmailJS (client-side email delivery)
 
-There are several ways of editing your application.
+## ✨ Features
 
-**Use Lovable**
+- Clean, responsive design with dark/light theme
+- Sections: Hero, About, Skills, Services, Projects, Contact
+- Accessible UI components (shadcn/ui)
+- EmailJS contact form with toasts and loading states
+- Easy branding: update title, favicon, and navbar logo quickly
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/0fe93818-e0c4-4f8d-aa51-b1e4810c8a0e) and start prompting.
+## 🚀 Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+1) Install dependencies
+```bash
+npm install
 ```
 
-**Edit a file directly in GitHub**
+2) Configure EmailJS
+- Open `src/config/email.ts` and paste your values:
+  - `EMAILJS_PUBLIC_KEY`
+  - `EMAILJS_SERVICE_ID`
+  - `EMAILJS_TEMPLATE_ID`
+- In your EmailJS template, make sure these variables exist: `from_name`, `reply_to`, `message`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+3) Run locally
+```bash
+npm run dev
+```
+App runs at http://localhost:5173
 
-**Use GitHub Codespaces**
+## 🛠️ Scripts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm run dev       # Start dev server
+npm run build     # Production build (to dist/)
+npm run preview   # Preview production build locally
+```
 
-## What technologies are used for this project?
+## 🎨 Customize Branding
 
-This project is built with:
+- Title and meta: `index.html`
+- Favicon/tab icon: `public/favicon.svg` (SVG shows "KK" by default)
+- Navbar logo text: `src/components/Navigation.tsx` (replace "KK" or import an image)
+- Hero image: `src/assets/kunal-profile-new.jpg` (fallback to `/placeholder.svg` if missing)
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📁 Project Structure
 
-## How can I deploy this project?
+```txt
+src/
+  components/        # UI sections and shadcn/ui components
+  pages/             # Routes (Index, NotFound)
+  hooks/             # Custom hooks (toasts, etc.)
+  lib/               # EmailJS helper, utilities
+  assets/            # Images
+  config/            # EmailJS config
+  main.tsx           # App bootstrap
+  App.tsx            # Providers and routes
+public/
+  favicon.svg        # Tab icon (editable)
+  placeholder.svg
+```
 
-Simply open [Lovable](https://lovable.dev/projects/0fe93818-e0c4-4f8d-aa51-b1e4810c8a0e) and click on Share -> Publish.
+## 🌐 Deploy
 
-## Can I connect a custom domain to my Lovable project?
+Any static host works (Netlify, Vercel, GitHub Pages, Cloudflare Pages):
+```bash
+npm run build
+# deploy the dist/ folder
+```
 
-Yes, you can!
+## 💬 Contact Form Notes
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- Uses EmailJS client SDK, so there’s no server to manage
+- Errors surface in a toast; check browser console/network if delivery fails
+- To store contacts in EmailJS, enable “Save Contacts” in your EmailJS template → Contacts tab, map `reply_to` and `from_name`
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## 📄 License
+
+This project is provided as-is for personal/portfolio use. You’re free to adapt it for your own site.
