@@ -24,9 +24,7 @@ export function HeroSection() {
               <div className="text-6xl md:text-7xl font-bold">
                 Hello
               </div>
-              <div className="text-lg text-muted-foreground max-w-md">
-                — I'm Kunal Katira, a backend wizard specializing in secure, scalable solutions
-              </div>
+              <div className="text-lg text-muted-foreground max-w-md">— I'm Kunal Katira, Fueled by passion, I craft secure and scalable backends that power modern apps.</div>
             </div>
           </div>
 
