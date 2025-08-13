@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import kunalProfile from "@/assets/kunal-profile.jpg";
+import kunalProfile from "@/assets/kunal-profile-new.jpg";
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
