@@ -61,6 +61,14 @@ export function Navigation() {
 
           <div className="flex items-center gap-4">
             <ThemeToggle />
+            <a
+              href="https://drive.google.com/file/d/13rXrnjWHpvNZojky5cXlGUhhhfvYVKiV/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:block border border-border px-4 py-2 rounded-lg text-sm font-medium hover:bg-accent transition-colors"
+            >
+              Resume
+            </a>
             <button 
               onClick={() => scrollToSection("contact")}
               className="hidden md:block bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
